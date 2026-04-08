@@ -46,7 +46,7 @@ def gram_schmidt(vectors):
     return orthogonalized
 
 
-model_path = f"/SCMNet/"
+model_path = "./SCMNet"
 
 files = glob.glob(model_path + '/SCMNet/*.pth')
 for f in files:
@@ -58,11 +58,11 @@ T_live = torch.nn.Sequential(
     T.RandomHorizontalFlip(),
 ) 
 
-input_dataset1 = np.load(f"/shared3/domain-generalization/MSU_images_live.npy")
-input_dataset2 = np.load(f"/shared3/domain-generalization/replay_images_live.npy")
+input_dataset1 = np.load("my_live_images.npy")
+input_dataset2 = np.load("my_live_images.npy")
 input_dataset = np.concatenate((input_dataset1, input_dataset2), axis = 0)
 
-batch_size = 8
+batch_size = 2
 learning_rate = 0.0005
 num_epochs = 20
 savecount = 0

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang='en'>
+<head>
+	<meta charset='UTF-8' />
+	<title>ERP @ IIITA</title>
+	<base href='https://erp.iiita.ac.in/'>
+	<link rel='shortcut icon' href='images/favicon.ico' />
+	<link rel='icon' type='image/gif' href='images/animated_favicon1.gif' />
+	<meta http-equiv='expires' content='23:59:00 GMT' />
+	<meta http-equiv='content-type' content='text/html; charset=utf-8' />
+	<meta http-equiv='X-UA-Compatible' content='IE=EmulateIE9' />
+	<meta name='viewport' content='width=device-width,initial-scale=1.0,shrink-to-fit=yes' />
+	<meta name='description' content='enterprise resource planning, institute resource planning, iiita resource planning' />
+	<meta name='author' content='Dr. M.K. Mishra, System Analyst' />
+	
+	<link rel='stylesheet' type='text/css' href='css/erp_style.css' media='screen' />
+	<link rel='stylesheet' type='text/css' href='css/erp_menu.css' media='screen' />
+	<link rel='stylesheet' href='css/fontawesome-all.css' media='screen' crossorigin='anonymous' />
+	<link rel='stylesheet' href='css/erpstyle.css' media='screen' crossorigin='anonymous' />
+
+	<script type='text/javascript' src='js/fontawesome-all.js'></script>
+	<script type='text/javascript' src='js/jquery.min.js'></script>
+	<script type='text/javascript' src='js/erp_ajax.js'></script>
+	<script type='text/javascript' src='js/jquerychart.min.js'></script>
+	<script type='text/javascript' src='js/fontsizer.js'></script>
+	<script type='text/javascript' src='js/jspdf.umd.min.js'></script> 
+  	<script type='text/javascript' src='js/html2canvas.min.js'></script>
+	<script disable-devtool-auto src='js/disable-devtool'></script>
+</head>
+<body>
+	<script type='text/javascript' src='js/erp_body.js'></script>
+	<form id='erpForm' name='erpForm' method='POST' enctype='multipart/form-data' onload="document.getElementById('edi').style.visibility='hidden';document.getElementById('sav').style.visibility='hidden';">
+	<div id='fixedbar' class='fixedbar'>
+		<div style='text-align: center;' title='&#169;2018, ERP&A, IIIT Allahabad, Devghat, Jhalwa, Prayagraj-211015 (UP) INDIA'>
+		<span style='line-height: 30px; font-size: 1.5vw; font-weight: bold; color:#247BBB; letter-spacing: 2px;'>Indian Institute of Information Technology Allahabad</span><br>
+		<span style='line-height: 25px; color: gray; font-size: 1vw; font-weight: bold; text-align: center; letter-spacing: 2px;'>भारतीय सूचना प्रौद्योगिकी संस्थान इलाहाबाद </span><br>
+		<img src='uploads/iiita/logo.png' width='75' height='60' style='margin-top: -10px; margin-bottom: -10px;'><br>
+		<mark><select id='myBatch' name='myBatch' style='appearance: none; border: none; text-align-last: center; background-color: transparent; top: -10px;' onchange="inner('erpa/institute/session/'+this.value); return false;" title='Change Academic Session'><option value='Jul-2026'>Session Jul-2026</option><option value='Jan-2026' SELECTED>Session Jan-2026</option><option value='Jul-2025'>Session Jul-2025</option><option value='Jan-2025'>Session Jan-2025</option><option value='Jul-2024'>Session Jul-2024</option><option value='Jan-2024'>Session Jan-2024</option><option value='Jul-2023'>Session Jul-2023</option><option value='Jan-2023'>Session Jan-2023</option><option value='Jul-2022'>Session Jul-2022</option><option value='Jan-2022'>Session Jan-2022</option><option value='Jul-2021'>Session Jul-2021</option><option value='Jan-2021'>Session Jan-2021</option><option value='Jul-2020'>Session Jul-2020</option><option value='Jan-2020'>Session Jan-2020</option><option value='Jul-2019'>Session Jul-2019</option><option value='Jul-2018'>Session Jul-2018</option><option value='Jan-2018'>Session Jan-2018</option><option value='Jul-2017'>Session Jul-2017</option><option value='Jan-2017'>Session Jan-2017</option><option value='Jul-2016'>Session Jul-2016</option><option value='Jan-2016'>Session Jan-2016</option><option value='Jul-2015'>Session Jul-2015</option><option value='Jul-2014'>Session Jul-2014</option></select></mark></div><small class='rotate1' style='top: 5px;'>&nbsp;IIITA</small><div id='pragyan' class='pragyan' onmouseover="this.style.transform='scale(2)';" onmouseout="this.style.transform='scale(1)';">प्रज्ञानम्<img src='images/tricolor.png' width='150' height='22' border='0'></div>
+		<div id='versionbar' class='versionbar'><sub>Ver. 1.0</sub></div>
+		<div id='modulebar' class='modulebar' onmouseover="document.getElementById('loginbar').style.visibility='collapse'; document.getElementById('clockbar').style.visibility='collapse'; return false;" onmouseleave="document.getElementById('loginbar').style.visibility='visible'; document.getElementById('clockbar').style.visibility='visible'; return false;"><div style='font-size: 11pt;'><i color='#f6491e' class='fas fa-graduation-cap fa-beat-fade fa-fw button'></i>Academic शैक्षणिक &#10004;<br><a href='/?moduleID=2' title='Apps for Administrative Departments under Registrar (Acting)'><i color='#010698' class='fab fa-black-tie fa-fw button'></i>Administration प्रशासनिक</a><br><a href='/?moduleID=3' title='Apps for Service Departments under Dean (IRP)'><i color='#03b506' class='fa-solid fa-users-gear fa-fw button'></i>Infra-Service सेवा-सुविधा</a><br></div></div>
+		<div id='fontbar' class='fontbar roundbar'><a href='javascript:decreaseFontSize();'><i class='fas fa-font fa-fw fa-sm' title='Decrease Font Size'></i></a>&nbsp;<a href='javascript:increaseFontSize();'><i class='fas fa-font fa-fw fa-lg' title='Increase Font Size'></i></a><a href='' onclick="var filename=prompt('Enter PDF file name to save screen content','erpScreencad1d64fa73e2b640ff27165cae23ba6.pdf'); printPDF(filename); return false;" title='Capture Screen'><i class='fa-solid fa-soap fa-fw button fa-lg fa-fw button'></i></a></div>
+		<div id='clockbar' class='clockbar'><i class='far fa-clock fa-fw fa-spin button'></i>Monday, 06 Apr, 2026 07:50:26 PM</div>
+		<div id='loginbar' class='loginbar'><fieldset width='90%' align='center' title='ERP login with LDAP credentials (Applicants with application No. as user ID & mobile No. as password).
+A 6 digit OTP will be sent on the registered mobile number of the user for authentication. Good wishes,'>
+			<legend align='center'><i class='fa fa-lock fa-fw Disabled'></i> प्रज्ञानम् प्रवेश <i class='fa fa-person-walking-dashed-line-arrow-right fa-fw button' onclick="document.location.href='/?logout=1';" title='Initialize Session'></i></legend>
+			<mark class='rotate1 highlight roundbar' style='top: 5px'>2FA</mark>
+			<i class='fa fa-user fa-fw fa-bounce'></i><input type='text' name='uid' size='12' placeholder='User ID'> 
+			<i class='fa fa-key fa-fw fa-shake'></i><input type='password' name='pwd' size='10' placeholder='Password' onkeypress="if (event.keyCode === 13) {mm=document.createElement('INPUT'); mm.type='HIDDEN'; mm.name='norobo'; mm.value='1'; erpForm.appendChild(mm); document.querySelector('form').submit(); return false;}"> 
+			<i class='fa fa-sign-in-alt fa-fw fa-beat-fade button' onclick="mm=document.createElement('INPUT'); mm.type='HIDDEN'; mm.name='norobo'; mm.value='1'; erpForm.appendChild(mm); document.querySelector('form').submit(); return false;" title='ERP Login'></i><br><br><br>
+			<i>for</i> authorised access to the secure resources. <a href='https://indem.iiita.ac.in' title='Forgot Password' class='button' target='new'>&#128542;?</a></fieldset></div>
+		<div id='alertbar' class='alertbar'><i class='fas fa-bell fa-fw fa-shake fa-xl'></i>Please adher to the timeline for scheduled activity.</div>
+		<div id='menubar' class='menubar'><div align='left' style='margin-left: -20px z-index: 999;'>
+        <table><tr valign='top'>
+		<td width='110px' align='left' nowrap><a href='/' title='App Summarised Data'><i class='fas fa-house-user fa-fw button'></i>HOME</a></td><td><div class='spanx'><ul id='menu'><li><i color='#ff9900' class='fa-solid fa-person-through-window fa-fw button'></i><font face='arial' size='2px'>Admission नामांकन</font>
+				<div class='dropdown_4columns'>Admission Processing & Student Information<span class='rightbox'>Incharge: Dean (A & R)</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='fa-solid fa-person-through-window fa-fw button'></i>Admission नामांकन<span class='rightbar'><a href='' onclick="inner('acad1/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'><li><a href='https://aaa.iiita.ac.in' title='Student Information Portal' target='_new'><i class='fas fa-bullseye fa-fw'></i> AAA Website</a></li><li><a href='http://www.nad.gov.in' title='National Academic Depository' target='_new'><i class='fab fa-connectdevelop fa-fw'></i> www.nad.gov.in</a></li></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'><li></li></li></ul></div></ul></div></td><td><div class='spanx'><ul id='menu'><li><i color='#980000' class='fa-solid fa-user-pen fa-fw button'></i><font face='arial' size='2px'>Assessment मूल्यांकन</font>
+				<div class='dropdown_4columns'>Continuous Assessment of Student<span class='rightbox'>Incharge: Dean (A & R)</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='fa-solid fa-user-pen fa-fw button'></i>Assessment मूल्यांकन<span class='rightbar'><a href='' onclick="inner('acad2/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'><li></li><li></li></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'><li></li><li></li><li style='border-bottom: 1px dotted gray'></li><li></li><li></li><li></li></li></ul></div></ul></div></td><td><div class='spanx'><ul id='menu'><li><i color='#9900ff' class='fas fa-graduation-cap fa-fw button'></i><font face='arial' size='2px'>Award उपाधि</font>
+				<div class='dropdown_4columns'>Convocation and Award Management<span class='rightbox'>Incharge: Dean (A & R)</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='fas fa-graduation-cap fa-fw button'></i>Award उपाधि<span class='rightbar'><a href='' onclick="inner('acad3/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'></li></ul></div></ul></div></td><td><div class='spanx'><ul id='menu'><li><i color='#348906' class='far fa-file-archive fa-fw button'></i><font face='arial' size='2px'>Archive संग्रह</font>
+				<div class='dropdown_4columns'>Alumni Record Archival<span class='rightbox'>Incharge: Dean (A & R)</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='far fa-file-archive fa-fw button'></i>Archive संग्रह<span class='rightbar'><a href='' onclick="inner('acad4/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'></li></ul></div></ul></div></td><td><div class='spanx'><ul id='menu'><li><i color='#000000' class='fa-solid fa-person-breastfeeding fa-fw button'></i><font face='arial' size='2px'>Fee संकलन</font>
+				<div class='dropdown_4columns'>Collection and Management of Fees<span class='rightbox'>Incharge: Registrar</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='fa-solid fa-person-breastfeeding fa-fw button'></i>Fee संकलन<span class='rightbar'><a href='' onclick="inner('fee/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'></li></ul></div></ul></div></td><td><div class='spanx'><ul id='menu'><li><i color='#a007f2' class='fa-solid fa-people-roof fa-fw button'></i><font face='arial' size='2px'>DoSA संबल</font>
+				<div class='dropdown_4columns'>Dean of Student Affairs<span class='rightbox'>Incharge: Dean (SA)</span>
+				<div class='col_4'>
+				<h2 style='font-stretch: ultra-expanded;'><i class='fas fa-graduation-cap fa-fw button'></i>Academic शैक्षणिक <i class='fas fa-chevron-right fa-fw Disabled'></i><i class='fa-solid fa-people-roof fa-fw button'></i>DoSA संबल<span class='rightbar'><a href='' onclick="inner('dsa/report/dashboard/0'); return false;"><i class='fa-solid fa-gauge fa-fw button'></i>Dashboard</a></span></h2>
+				</div><div class='col_2'><h3>&#9967; App Setting</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128221; App Form</h3><ul class='submenu'></li></ul></div><div class='col_2'><h3>&#128200; App Report</h3><ul class='submenu'></li></ul></div></ul></div></td></tr></table></div><dialog id='dia' align='center' style='width: 80%; z-index: 1;'></dialog></div>
+		<div id='loader' class='loader'><div class='loading loading--full-height'></div></div>
+		</div><div id='contentbar' class='contentbar'><span class='toolbar'><span class='btn-group' title='ERP Toolbar'><i class='fas fa-sync-alt fa-fw button' onclick="location.reload();" title='Refresh Page'></i><i class='far fa-window-maximize fa-fw button' onclick="if (document.getElementById('fixedbar').style.display=='none') {document.getElementById('fixedbar').style.display='block'; document.getElementById('contentbar').style.height='calc(100% - 195px)'; document.getElementById('contentbar').style.top='160px';} else {document.getElementById('fixedbar').style.display='none'; document.getElementById('contentbar').style.height='100%'; document.getElementById('contentbar').style.top='10px';}; return false;" title='Maximize Window (Alt+m)' accesskey='m'></i><i class='far fa-question-circle fa-fw button' onclick="window.open('uploads/iiita/../manuals/aboutERP.pdf','User Manual','width=690,height=600,top=210,left=300,toolbar=no,location=no,directories=no,menubar=no,scrollbars=yes,copyhistory=no,resizable=no,statusbar=no'); return false;" target='new' title='About ERP'></i><span class='dropdown' onclick="return false;"><i class='fa-solid fa-circle-chevron-down button'></i>
+		<div class='dropdown-content'><a href='' onclick="inner('erpa/report/calendars/0'); return false;" title='Academic Calendar'><i class='fas fa-calendar-alt fa-fw button'></i>Academic Calendar</a><a href='' onclick="inner('fee/report/feecharts/0'); return false;" title='Semester Fee Chart'><i class='fa-solid fa-indian-rupee-sign fa-fw button'></i>Program Fee Structure</a><a href='' onclick="inner('snp/requisition/open/0'); return false;" title='Store सुविधा Form for Person'><i class='fa-solid fa-cart-flatbed-suitcase fa-fw button'></i>Store Item Requisition (सुविधा)</a><a href='' onclick="inner('iwd/requisition/open/0'); return false;" title='Internal Service Requisition Form समाधान '><i class='fa-solid fa-screwdriver-wrench fa-fw button'></i>Service Requisition Form (समाधान)</a><a href='' onclick="inner('est/requisition/open/0'); return false;" title='Estate Property Requisition Form'><i class='fa-brands fa-wpforms fa-fw button'></i>Estate Booking Form (प्रवास)</a></div></span></span></span>
+			<div id='outerbar'></div><br><div align='center' style='font-family: times; color: gray;'>!!! Welcome To !!!
+			<h1 style='font-size: 1.3vw;'>IIITA ERP System</h1><br>
+			<b style='font-size: 5vw; letter-spacing: 5px; background: -webkit-linear-gradient(yellow,red); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>प्रज्ञानम्</b><br>
+			<h4 align='center'>Need to Work... {Stakeholders in their Official Capacity} ...Need to Know</h4>
+			<h1>Readers Count Inside Library: <mark>Crowded</mark><sup>over 70 at the moment</sup></h1>
+			<h2 class='rotate1 button' onclick="document.location.href='pragyan.php'; return false;">Introducing<br>ERP Ver. 2.0</h2><details><summary>Live Sessions<sup class='badge' style='cursor: pointer;' onclick="popup('erpa/report/lives/0'); return false;">31</sup></summary><script>
+		$(document).ready(function () {
+			var graphX=[
+    "Student",
+    "Library",
+    "IHC",
+    " "
+];
+			var graphY=[
+    "29",
+    "1",
+    "1",
+    0
+];
+			renderGraph(graphX,graphY,'Session Count','chart1','bar',["#C3F6F6","#42BCCA","#165A2F","#187BA3"]);
+		});
+		</script><center>
+		<div class='chart'><canvas id='chart1' style='height: 200px'></canvas></div>
+		<b class='roundbar'>Session Count: 31</b></center></details><hr width='5%'><hr width='7%'><hr width='9%'><hr width='11%'><hr width='13%'><hr width='15%'><hr width='17%'><hr width='19%'><hr width='21%'><hr width='23%'><hr width='25%'><hr width='27%'><hr width='29%'><hr width='31%'><hr width='33%'><hr width='35%'><hr width='37%'><hr width='39%'><hr width='41%'><hr width='43%'><hr width='45%'><hr width='47%'><hr width='49%'><div class='flip-box'>
+ 			<div class='flip-box-inner'>
+    			<div class='flip-box-front'>
+			    	<div style='transform: scaleX(1.5); margin-top: 5px;'>Salient features of the प्रज्ञानम् ERP System</div>
+					<div class='w3-content' style='max-width: 100%; text-align: center;'><div class='mySlides w3-container w3-red'><i class='fa-solid fa-shapes fa-fw fa-xl'></i> Open Source MVC Designed Framework</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-cloud fa-fw fa-xl'></i> Cloud Server Support</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-vault fa-fw fa-xl'></i> LDAP Integrated 2FA User Authentication</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-calendar-days fa-fw fa-xl'></i> Integrated Academic Calendar</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-users-rectangle fa-fw fa-xl'></i> Concurrent Multi-User Support</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-user-secret fa-fw fa-xl'></i> Online User Activity Logs and Monitoring</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-money-bill-transfer fa-fw fa-xl'></i> Multi-Gateway Online Payments</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-file-arrow-up fa-fw fa-xl'></i> Inbuilt CSV/PDF/Image File Uploader</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-barcode fa-fw fa-xl'></i> Inbuilt Barcode Generator for Mechanised Identification</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-qrcode fa-fw fa-xl'></i> Inbuilt QR Code Generator for Online Verification</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-chart-pie fa-fw fa-xl'></i> Inbuilt Chart Generator for Analytics</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-file-pdf fa-fw fa-xl'></i> Inbuilt PDF File Generator for Reporting</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-file-csv fa-fw fa-xl'></i> Inbuilt CSV File Generator for Data Sharing</div><div class='mySlides w3-container w3-red'><i class='fa-regular fa-file-zipper fa-fw fa-xl'></i> Inbuilt Zip File Generator for Backup</div><div class='mySlides w3-container w3-red'><i class='fa-regular fa-envelope fa-fw fa-xl'></i> Event-Based/Scheduled Auto Emailing</div><div class='mySlides w3-container w3-red'><i class='fa-brands fa-whatsapp fa-fw fa-xl'></i> Integrated WhatsApp Messenger</div><div class='mySlides w3-container w3-red'><i class='fa-regular fa-message fa-fw fa-xl'></i> Integrated SMS Messenger for OTP</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-soap fa-fw fa-xl'></i> Screen Capturing as PDF File</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-user-gear fa-fw fa-xl'></i> Online Maintenance and Management</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-screwdriver-wrench fa-fw fa-xl'></i> Standard Toolbar for User Activities</div><div class='mySlides w3-container w3-red'><i class='fa-regular fa-circle-question fa-fw fa-xl'></i> Online User Manual on Every Interface</div><div class='mySlides w3-container w3-red'><i class='fa-solid fa-gear fa-spin fa-fw fa-xl'></i> 24x7 Online Service and Support</div></div>
+				</div><div class='flip-box-back'>
+					<p style='line-height: 12px; margin-top: 5px;'>Developed by Team ERP@IIITA<br><small>erp{at}iiita{dot}ac{dot}in</small><br>Dedicated to the Nation on 11.12.2020 by MoS-MoE Hon'ble Sri Sanjay Dhotre</p>
+    			</div>
+  			</div></div></div><p align='center'><b style='border: 1px dashed silver; border-radius: 25px; width: 50%; font-family: verdana; letter-spacing: 2px'>A Cloud based ERP System for Higher Technical Institutions developed by IIIT Allahabad using MVC Pattern and Agile Lean Methodology.</b></p>
+			<script>
+				var slideIndex = 0;
+				carousel();
+
+				function carousel() {
+					var i;
+					var x = document.getElementsByClassName('mySlides');
+					for (i = 0; i < x.length; i++) {
+						x[i].style.display = 'none'; 
+					}
+					slideIndex++;
+					if (slideIndex > x.length) {slideIndex = 1} 
+					x[slideIndex-1].style.display = 'block'; 
+					setTimeout(carousel, 2000); 
+				}
+			</script></div>	</form>
+</body>
+</html>:|:<i class='fas fa-bell fa-fw fa-shake fa-xl'></i>Please adher to the timeline for scheduled activity.<i class='hidden'>Developed by Dr MK Mishra 06-04-2026 19:50:26</i>

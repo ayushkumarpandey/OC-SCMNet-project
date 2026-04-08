@@ -37,10 +37,10 @@ followingAUC = 100.0
 bestAPCER = 100.0
 bestBPCER = 100.0
     
-model_path = f"/shared2/SCMNet/"
+model_path = "./SCMNet"
 
-test_live_data = np.load(f"/shared3/data_intra_Oulu_split_label/protocol_1/test_images_live_p1.npy")
-test_spoof_data = np.load(f"/shared3/data_intra_Oulu_split_label/protocol_1/test_images_spoof_p1.npy")
+test_live_data = np.load("test_live.npy")
+test_spoof_data = np.load("test_spoof.npy")
     
 print("Test")
 
@@ -67,12 +67,12 @@ output_AUC = []
 bestACER = 100.0
 
 import glob 
-paths = glob.glob(model_path + '/SCMNet/*.pth')
+paths = glob.glob(model_path + '/*.pth')
 print(len(paths))
 
 for i in range(len(paths)):
     model = SCMNet().to(device)
-    model.load_state_dict(torch.load(model_path + f'/SCMNet/model_count_{i+1:03d}.pth'))
+    model.load_state_dict(torch.load(model_path + f'/model_count_{i+1:03d}.pth'))
     model.eval()
     all_scores = []
     new_labels = []
